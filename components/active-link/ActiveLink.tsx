@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import style from "./ActiveLink.module.css";
+// import style from "./ActiveLink.module.css";
 
 interface Props {
   path: string;
@@ -15,7 +15,9 @@ export const ActiveLink = ({ path, text }: Props) => {
 
   return (
     <Link
-      className={`${style.link} ${pathName === path && style["active-link"]} `}
+      className={`hover:underline hover:text-blue-400 mr-2 transition-all ${
+        pathName === path && "text-blue-500"
+      } `}
       href={path}
     >
       {text}
